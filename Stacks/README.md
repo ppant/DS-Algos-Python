@@ -1,8 +1,20 @@
 # Stacks
 
-This directory contains Python implementations of the Stack data structure and its applications.
+This directory contains Python implementations of the Stack (LIFO) data structure and its applications.
 
 ## Contents
 
-- [Stack Implementation](StackImple.py): Basic implementation of a LIFO (Last-In-First-Out) stack using a Python list. Includes `push`, `pop`, `peek`, `isEmpty`, and `size` methods.
-- [Balanced Parentheses Check](BalanceParenthlessCheckImple.py): Uses a stack to check if a string of opening and closing parentheses (round, square, and curly) is balanced.
+- [Stack Implementation](StackImple.py): A class-based implementation of a stack using a Python list.
+- [Balanced Parentheses Check](BalanceParenthesesCheckImple.py): An algorithm that uses a stack to verify if a string of parentheses (including square and curly brackets) is properly balanced.
+
+## Time Complexity
+
+For the Stack implementation:
+
+| Operation | Complexity |
+|-----------|------------|
+| `push` | $O(1)$ |
+| `pop` | $O(1)$ |
+| `peek` | $O(1)$ |
+| `isEmpty` | $O(1)$ |
+| `size` | $O(1)$ |
