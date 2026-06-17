@@ -1,12 +1,12 @@
 # Graph Algorithms
 
-This directory contains Python implementations of common graph-based algorithms and data structures.
+This directory contains implementations of graph data structures and common graph algorithms.
 
 ## Contents
 
-- [Adjacency List Implementation](AdjacencyListGraphImple.py): Implements the Graph Abstract Data Type (ADT) using an adjacency list (dictionaries in Python). Includes `Vertex` and `Graph` classes.
-- [Breadth First Search (BFS)](BFS.py): Implements BFS to solve the Word Ladder problem, finding the shortest transformation path between words.
-- [General Depth First Search (DFS)](DFSGeneral.py): Provides a general implementation of DFS, including discovery and finish times for vertices.
-- [DFS - Knight's Tour Problem](DFSImpleTheKnightsTourProblem.py): Another implementation of DFS specifically tailored to the Knight's Tour puzzle.
-- [The Knight's Tour Problem](TheKnightsTourProblem.py): Focuses on generating the knight's move graph and solving the tour using DFS and backtracking.
-- [Word Ladder Problem](WordLadderProblem.py): Specifically focuses on building the word ladder graph where edges connect words that differ by only one letter.
+- [Adjacency List Graph Implementation](AdjacencyListGraphImple.py): Implementation of the Graph Abstract Data Type using an adjacency list.
+- [Breadth First Search (BFS)](BFS.py): BFS implementation, including a solution for the Word Ladder problem ($O(V+E)$).
+- [Depth First Search (DFS) General](DFSGeneral.py): General DFS implementation for graph traversal ($O(V+E)$).
+- [Knight's Tour (Graph Generation)](TheKnightsTourProblem.py): Building a graph representing the Knight's Tour problem.
+- [Knight's Tour (DFS Solution)](DFSImpleTheKnightsTourProblem.py): Solving the Knight's Tour problem using DFS ($O(k^N)$ where $N$ is total number of squares).
+- [Word Ladder Problem](WordLadderProblem.py): Building the graph for the Word Ladder problem.
