@@ -19,39 +19,39 @@ class LinkedListNode(object):
         self.value = value
         self.nextnode = None
         
-    def cycle_check(node):
-        # Set two pointers initialize to passed node
-        pt1 = node
-        pt2 = node
+    def cycle_check(self):
+        """
+        Detects if the linked list has a cycle using Floyd's cycle-finding algorithm.
+        Returns True if a cycle exists, False otherwise.
+        """
+        # Set two pointers initialize to current node (self)
+        pt1 = self
+        pt2 = self
         # loop through end of the list
-        while pt2 != None and pt2.nextnode != None:
+        while pt2 is not None and pt2.nextnode is not None:
             pt1 = pt1.nextnode
             pt2 = pt2.nextnode.nextnode
             # If pt2 meet pt1 then there is a cycle
             if pt2 == pt1:
                 return True
         return False
+
 # Test
 # Create a Linked List 
 a = LinkedListNode(1)
 b = LinkedListNode(2)
 c = LinkedListNode(3)
-# Create a cycle
+
+# Case 1: With cycle
 a.nextnode = b
 b.nextnode = c
-# This is a cycle -- to test non-cycle scnerio comment this line
-c.nextnode = a
+c.nextnode = a # Cycle created here
 
-print (a.value)
-print (b.value)
-print (c.value)
+print(f"Nodes: {a.value}, {b.value}, {c.value}")
+print(f"Cycle detected (expected True): {a.cycle_check()}")
 
-# Since cycle_check is a method but it doesn't use self and is defined inside class
-# it should be called on an instance or changed to static method.
-# In its current definition it behaves like a regular method but is missing 'self'.
-# Actually it is defined as def cycle_check(node): which means it takes one arg.
-# If called as LinkedListNode.cycle_check(a) it should work if it was just a function.
-
-print(a.cycle_check())
+# Case 2: Without cycle
+c.nextnode = None
+print(f"Cycle detected (expected False): {a.cycle_check()}")
 
 
