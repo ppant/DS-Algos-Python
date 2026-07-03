@@ -19,10 +19,10 @@ class LinkedListNode(object):
         self.value = value
         self.nextnode = None
         
-    def cycle_check(node):
-        # Set two pointers initialize to passed node
-        pt1 = node
-        pt2 = node
+    def cycle_check(self):
+        # Set two pointers initialize to self
+        pt1 = self
+        pt2 = self
         # loop through end of the list
         while pt2 != None and pt2.nextnode != None:
             pt1 = pt1.nextnode
