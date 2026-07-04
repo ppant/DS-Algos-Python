@@ -2,12 +2,11 @@
 # memoization + recursion = dynamic programming
 # Author: Pradeep K. Pant, ppant@cpan.org
 
-# Instantiate Cache information
-n = 10
-cache = [None] * (n + 1)
-
 # Implement fibonacci_dynamic
-def fibonacci_dynamic(n):
+def fibonacci_dynamic(n, cache=None):
+    if cache is None:
+        cache = [None] * (n + 1)
+
     # Base Case
     if n == 0 or n == 1:
         return n
@@ -17,7 +16,7 @@ def fibonacci_dynamic(n):
         return cache[n]
 
     # Recursive call to and keep setting cache
-    cache[n] = fibonacci_dynamic(n - 1) + fibonacci_dynamic(n - 2)
+    cache[n] = fibonacci_dynamic(n - 1, cache) + fibonacci_dynamic(n - 2, cache)
     return cache[n]
 
 # Test
