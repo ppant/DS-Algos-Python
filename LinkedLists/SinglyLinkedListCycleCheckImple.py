@@ -19,39 +19,46 @@ class LinkedListNode(object):
         self.value = value
         self.nextnode = None
         
-    def cycle_check(node):
-        # Set two pointers initialize to passed node
-        pt1 = node
-        pt2 = node
-        # loop through end of the list
-        while pt2 != None and pt2.nextnode != None:
-            pt1 = pt1.nextnode
-            pt2 = pt2.nextnode.nextnode
-            # If pt2 meet pt1 then there is a cycle
-            if pt2 == pt1:
+    def cycle_check(self):
+        """
+        Check if the linked list has a cycle using Floyd's cycle-finding algorithm.
+        Returns True if a cycle exists, False otherwise.
+        """
+        # Set two pointers initialize to current node (self)
+        slow = self
+        fast = self
+
+        # Loop through the list
+        while fast is not None and fast.nextnode is not None:
+            slow = slow.nextnode
+            fast = fast.nextnode.nextnode
+
+            # If fast meets slow then there is a cycle
+            if fast == slow:
                 return True
+
         return False
+
 # Test
-# Create a Linked List 
-a = LinkedListNode(1)
-b = LinkedListNode(2)
-c = LinkedListNode(3)
-# Create a cycle
-a.nextnode = b
-b.nextnode = c
-# This is a cycle -- to test non-cycle scnerio comment this line
-c.nextnode = a
+if __name__ == "__main__":
+    # Create a Linked List
+    a = LinkedListNode(1)
+    b = LinkedListNode(2)
+    c = LinkedListNode(3)
 
-print (a.value)
-print (b.value)
-print (c.value)
+    # Create a cycle
+    a.nextnode = b
+    b.nextnode = c
+    c.nextnode = a
 
-# Since cycle_check is a method but it doesn't use self and is defined inside class
-# it should be called on an instance or changed to static method.
-# In its current definition it behaves like a regular method but is missing 'self'.
-# Actually it is defined as def cycle_check(node): which means it takes one arg.
-# If called as LinkedListNode.cycle_check(a) it should work if it was just a function.
+    print(f"Node A value: {a.value}")
+    print(f"Node B value: {b.value}")
+    print(f"Node C value: {c.value}")
 
-print(a.cycle_check())
+    print(f"Cycle detected: {a.cycle_check()}")
+
+    # Break the cycle and test again
+    c.nextnode = None
+    print(f"Cycle detected after breaking: {a.cycle_check()}")
 
 
