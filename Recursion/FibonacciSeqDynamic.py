@@ -2,26 +2,25 @@
 # memoization + recursion = dynamic programming
 # Author: Pradeep K. Pant, ppant@cpan.org
 
-# Instantiate Cache information
-n = 10
-cache = [None] * (n + 1)
+# Implement fibonacci_dynamic using an internal cache for memoization
+def fibonacci_dynamic(n, cache=None):
+    if cache is None:
+        cache = {}
 
-# Implement fibonacci_dynamic
-def fibonacci_dynamic(n):
     # Base Case
     if n == 0 or n == 1:
         return n
 
-    # Check cache if already val of n present if yes pick from there this will save time
-    if cache[n] != None:
+    # Check cache if already val of n present
+    if n in cache:
         return cache[n]
 
-    # Recursive call to and keep setting cache
-    cache[n] = fibonacci_dynamic(n - 1) + fibonacci_dynamic(n - 2)
+    # Recursive call and store result in cache
+    cache[n] = fibonacci_dynamic(n - 1, cache) + fibonacci_dynamic(n - 2, cache)
     return cache[n]
 
 # Test
-# We'll try to find the 9th no in the fibnacci sequence which is 34
-print (fibonacci_dynamic(9))
+# Finding the 9th number in the fibonacci sequence which is 34
+print(fibonacci_dynamic(9))
 # 0, 1, 1, 2, 3, 5, 8, 13, 21, 34
 # The recursive-memoization solution is exponential time Big-O , with O(n)

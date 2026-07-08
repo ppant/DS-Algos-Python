@@ -1,21 +1,16 @@
 # Recursion
 
-This directory contains Python implementations of problems solved using recursion and dynamic programming.
+This directory contains Python implementations of various recursive algorithms and dynamic programming solutions.
 
 ## Contents
 
-### Fibonacci Sequence
-- [Fibonacci (Iterative)](FibonacciSeqIterative.py): Iterative implementation of the Fibonacci sequence.
-- [Fibonacci (Recursive)](FibonacciSeqRecursion.py): Simple recursive implementation of the Fibonacci sequence.
-- [Fibonacci (Dynamic Programming)](FibonacciSeqDynamic.py): Optimized Fibonacci sequence using memoization.
-
-### Coin Change Problem
-- [Coin Change (Recursive)](CoinChangeProblemRecursion.py): Basic recursive solution to find the minimum number of coins for change.
-- [Coin Change (Dynamic Programming)](CoinChangeProblemDynamic.py): Optimized solution to the coin change problem using dynamic programming.
-
-### Other Recursive Problems
-- [Cumulative Sum](RecursionCumulativeSum.py): Computes the cumulative sum from 0 to $n$ recursively.
-- [Reverse a String](RecursionReverseStr.py): Reverses a string using recursive calls.
-- [String Permutations](RecursionStrPermutation.py): Generates all possible permutations of a given string.
-- [Sum of Digits](RecursionSumOfDigits.py): Calculates the sum of all individual digits in an integer recursively.
-- [Word Split](RecursionWordSplit.py): Determines if a string can be split into words from a given list.
+- [Coin Change (Dynamic Programming)](CoinChangeProblemDynamic.py): Solving the coin change problem using DP. Time Complexity: $O(n \cdot m)$.
+- [Coin Change (Recursive)](CoinChangeProblemRecursion.py): Solving the coin change problem recursively.
+- [Fibonacci (Dynamic Programming)](FibonacciSeqDynamic.py): Fibonacci sequence using memoization. Time Complexity: $O(n)$.
+- [Fibonacci (Iterative)](FibonacciSeqIterative.py): Fibonacci sequence using an iterative approach. Time Complexity: $O(n)$.
+- [Fibonacci (Recursive)](FibonacciSeqRecursion.py): Fibonacci sequence using simple recursion. Time Complexity: $O(2^n)$.
+- [Cumulative Sum](RecursionCumulativeSum.py): Cumulative sum of numbers up to $n$ using recursion. Time Complexity: $O(n)$.
+- [Reverse String](RecursionReverseStr.py): Reversing a string using recursion. Time Complexity: $O(n)$.
+- [String Permutation](RecursionStrPermutation.py): Finding all permutations of a string. Time Complexity: $O(n!)$.
+- [Sum of Digits](RecursionSumOfDigits.py): Summing digits of a number using recursion. Time Complexity: $O(\log_{10} n)$.
+- [Word Split](RecursionWordSplit.py): Splitting a string into words from a given list using DP.
